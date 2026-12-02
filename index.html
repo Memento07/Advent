@@ -1,168 +1,192 @@
-/* RESTYLING — IL LIBRO DI NATALE */
 
-body {
-  margin: 0;
-  color: #493020;
-  background-color: #ead6ad;
-  background-image:
-    radial-gradient(ellipse at 20% 15%, rgba(255,249,226,.8), transparent 50%),
-    radial-gradient(ellipse at 85% 85%, rgba(151,94,49,.12), transparent 48%),
-    repeating-linear-gradient(
-      2deg,
-      rgba(120,76,43,.035) 0px,
-      rgba(120,76,43,.035) 1px,
-      transparent 1px,
-      transparent 5px
-    );
-  background-attachment: fixed;
-  font-family: 'IM Fell English', Georgia, serif;
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calia — Calendario dell'Avvento</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#503522;--red:#873e32;--green:#40533c;--gold:#a77b43;--paper:#ead8b5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Cormorant Garamond',serif;background-color:var(--paper);background-image:radial-gradient(ellipse at 20% 10%,#fff5d9b8,transparent 55%),radial-gradient(ellipse at 90% 90%,#9a693326,transparent 50%),repeating-linear-gradient(3deg,#8b60300a 0 1px,transparent 1px 5px);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.screen{display:none;min-height:100vh;padding:24px 16px 50px}
+.screen.active{display:block}
+.inner{max-width:850px;margin:auto}
+.cover{text-align:center;padding-top:5vh}
+.eyebrow{font-family:'IM Fell English',serif;letter-spacing:4px;text-transform:uppercase;font-size:13px;color:var(--red)}
+h1{font-family:'Parisienne',cursive;font-size:clamp(48px,10vw,90px);font-weight:400;line-height:1;margin:18px 0;color:var(--red)}
+h2{font-family:'Parisienne',cursive;font-size:clamp(42px,8vw,68px);font-weight:400;color:var(--red);margin:10px 0}
+.subtitle{font-family:'Parisienne',cursive;font-size:clamp(25px,5vw,38px);color:var(--green)}
+.illustration{max-width:590px;margin:28px auto 20px;padding:12px;border:1px solid #956b43;background:#f4e5c7a6;box-shadow:0 12px 30px #533b2420}
+.couple{min-height:210px;display:flex;align-items:center;justify-content:center;gap:25px;background:linear-gradient(145deg,#f6e8ca,#dfc49a);font-size:clamp(70px,16vw,120px);border:4px double #a17b50}
+.couple span{filter:sepia(.25)}
+.intro{max-width:600px;margin:20px auto;font-size:22px;line-height:1.5}
+.ornament{color:var(--gold);letter-spacing:8px;margin:18px}
+.primary,.secondary{padding:12px 26px;border:1px solid var(--red);background:var(--red);color:#fff4dc;font-family:'IM Fell English',serif;letter-spacing:1px;font-size:17px}
+.secondary{background:transparent;color:var(--red)}
+.primary:active,.secondary:active{transform:scale(.98)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #9c744b;padding-bottom:12px;margin-bottom:24px;font-family:'IM Fell English',serif}
+.calendar{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px auto;max-width:650px}
+.day{aspect-ratio:1;border:1px solid #956b43;background:#f3e3c2b8;color:var(--red);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:2px 3px 5px #60432418}
+.day strong{font-family:'Parisienne',cursive;font-size:38px;font-weight:400}
+.day small{font-family:'IM Fell English',serif;font-size:12px}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.day.done{background:#d8dfc7;color:var(--green)}
+.day.special{border:2px double var(--red)}
+.note{font-size:18px;line-height:1.5}
+.panel{max-width:650px;margin:35px auto;padding:24px 18px;border-top:1px solid #9c744b;border-bottom:1px solid #9c744b;background:#f4e5c74d}
+.question{font-size:22px;line-height:1.5}
+input{width:100%;padding:13px;border:1px solid #9c744b;background:#fff7e6;color:var(--ink);font-size:20px;margin:12px 0}
+.feedback{min-height:34px;font-family:'Parisienne',cursive;font-size:30px;color:var(--red);margin:12px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.ticket{padding:20px 8px;background:#f2dfb9;border:2px dashed #956b43;color:var(--red);font-family:'IM Fell English',serif}
+.reveal{padding:22px;margin-top:20px;background:#f5e8ca;border:1px solid var(--gold);font-size:23px}
+footer{margin-top:35px;color:#8b6846;font-family:'Parisienne',cursive;font-size:22px}
+@media(max-width:420px){.grid{gap:8px}.day strong{font-size:32px}.screen{padding:18px 12px 35px}}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen active">
+<div class="inner cover">
+<div class="eyebrow">Un piccolo regalo di Natale</div>
+<h1>Il Calendario<br>dell'Avvento</h1>
+<div class="subtitle">Calia Limited Edition</div>
+<div class="ornament">✦ ❄ ✦ ❄ ✦</div>
+<div class="illustration">
+<div class="couple"><span>👩🏻‍❤️‍👩🏻</span></div>
+<p class="subtitle">Due cuori, ventiquattro misteri.</p>
+</div>
+<p class="intro">Un'avventura fatta di enigmi, intuizioni e piccole sorprese. Ogni giorno una nuova casella da aprire. Ma prima… bisogna meritarsela.</p>
+<button class="primary" onclick="show('welcome')">Apri il calendario ✦</button>
+<footer>Con amore, per noi due ♡</footer>
+</div>
+</section>
+
+<section id="welcome" class="screen">
+<div class="inner cover">
+<div class="eyebrow">Edizione speciale · Dicembre 2026</div>
+<h2>Benvenuta, Bebè</h2>
+<div class="ornament">✦ ❄ ✦</div>
+<p class="intro">Ventiquattro giorni. Ventiquattro piccole sfide. Murdoku, enigmi alla Professor Layton e un caso di cariotipo da risolvere.</p>
+<p class="intro">E in alcuni giorni speciali ti aspetta anche una lotteria: cinque sorprese da conquistare, una alla volta.</p>
+<p class="intro">La regola è semplice: osserva, ragiona, divertiti. E se sbagli…</p>
+<h2 style="font-size:38px">non ti affaffolare, ritenta.</h2>
+<button class="primary" onclick="show('calendar')">Cominciamo</button>
+</div>
+</section>
+
+<section id="calendar" class="screen">
+<div class="inner calendar">
+<div class="topline"><span>✦ CALIA ✦</span><span>Dicembre 2026</span></div>
+<div class="eyebrow">La nostra piccola avventura</div>
+<h2>Le caselle</h2>
+<p class="note">Scegli una casella disponibile e affronta la sfida del giorno.</p>
+<div class="grid" id="grid"></div>
+<div class="ornament">❄ ✦ ❄ ✦ ❄</div>
+<footer>Ogni giorno un pezzetto di magia.</footer>
+</div>
+</section>
+
+<section id="puzzle" class="screen">
+<div class="inner">
+<div class="topline"><button class="secondary" onclick="show('calendar')">← Calendario</button><span id="dayLabel">Giorno</span></div>
+<div class="cover">
+<div class="eyebrow" id="kind">La sfida del giorno</div>
+<h2 id="puzzleTitle">Un enigma per te</h2>
+<div class="ornament">✦ ❄ ✦</div>
+</div>
+<div class="panel">
+<p class="question" id="question"></p>
+<p class="note" id="hint"></p>
+<label for="answer">La tua risposta</label>
+<input id="answer" autocomplete="off" placeholder="Scrivi qui...">
+<div class="feedback" id="feedback"></div>
+<div class="actions"><button class="primary" onclick="checkAnswer()">Conferma ✦</button></div>
+<div id="after" class="actions"></div>
+</div>
+</div>
+</section>
+
+<section id="lottery" class="screen">
+<div class="inner cover">
+<div class="eyebrow">Un premio ti aspetta</div>
+<h2>La lotteria Calia</h2>
+<p class="intro">Scegli un biglietto. La sorpresa sarà tutta vostra.</p>
+<div class="tickets" id="tickets"></div>
+<div class="reveal" id="reveal" hidden></div>
+<div class="actions"><button class="secondary" onclick="show('calendar')">Torna al calendario</button></div>
+</div>
+</section>
+
+<script>
+const lotteryDays=[6,12,13,19,20];
+const prizes=[
+"Una sfida enigmistica da affrontare insieme.",
+"Un quadro paint-by-numbers da colorare in due.",
+"Costruiamo un fortino di coperte, scegliamo un film e prepariamo i popcorn.",
+"Un pomeriggio creativo con il DAS: portachiavi, calamite e piccole sculture.",
+"Una serata spa in casa, con massaggi, musica e coccole."
+];
+const types=["Murdoku","Professor Layton","Cariotipo"];
+const dayNames=["","Il mistero della griglia","Quattro cifre","Il caso 46"];
+let current=1;
+let solved=JSON.parse(localStorage.getItem("caliaSolved")||"[]");
+let won=JSON.parse(localStorage.getItem("caliaWon")||"[]");
+function today(){let p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());return p.startsWith("2026-12-")?Math.min(24,Math.max(1,Number(p.slice(-2)))):0}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function render(){
+let grid=document.getElementById("grid");grid.innerHTML="";
+for(let i=1;i<=24;i++){
+let b=document.createElement("button");b.className="day"+(solved.includes(i)?" done":"")+(lotteryDays.includes(i)?" special":"");
+b.disabled=i>today();
+b.innerHTML=`<strong>${i}</strong><small>${solved.includes(i)?"COMPLETATO":lotteryDays.includes(i)?"✦ SORPRESA ✦":types[(i-1)%3]}</small>`;
+b.onclick=()=>openDay(i);grid.appendChild(b);
+}}
+function openDay(n){
+current=n;let type=types[(n-1)%3];
+document.getElementById("dayLabel").textContent="2"+(n<10?"0":"")+n+" DICEMBRE";
+document.getElementById("kind").textContent=type;
+document.getElementById("puzzleTitle").textContent=dayNames[(n-1)%3+1];
+document.getElementById("question").textContent=type==="Murdoku"?"È il momento di mettere alla prova la tua logica. Osserva la griglia e trova la soluzione.":type==="Professor Layton"?"Quattro cifre nascondono un segreto. Usa la logica per arrivare alla risposta.":"Un caso da laboratorio: osserva i cromosomi, abbina le coppie e individua l'anomalia.";
+document.getElementById("hint").textContent="La sfida completa verrà inserita qui. Per questa versione dimostrativa, la parola-codice è CALIA.";
+document.getElementById("answer").value="";
+document.getElementById("feedback").textContent="";
+document.getElementById("after").innerHTML="";
+show("puzzle");
 }
-
-.screen {
-  min-height: 100svh;
-  padding: clamp(12px, 3vw, 30px);
+function checkAnswer(){
+if(document.getElementById("answer").value.trim().toUpperCase()!=="CALIA"){
+document.getElementById("feedback").textContent="non ti affaffolare, ritenta.";return;
 }
-
-.paper,
-.door-panel,
-.calendar-shell {
-  width: min(100%, 1100px);
-  margin: auto;
-  background: transparent;
-  border: 0;
-  outline: 0;
-  box-shadow: none;
+if(!solved.includes(current)){solved.push(current);localStorage.setItem("caliaSolved",JSON.stringify(solved))}
+document.getElementById("feedback").textContent="La tua intelligenza è sexy ✦";
+if(lotteryDays.includes(current)){setTimeout(openLottery,600)}
+else document.getElementById("after").innerHTML='<button class="secondary" onclick="show(\\'calendar\\')">Torna alle caselle</button>';
+render();
 }
-
-.paper {
-  padding: clamp(18px, 4vw, 38px);
+function openLottery(){
+document.getElementById("tickets").innerHTML="";
+document.getElementById("reveal").hidden=true;
+let remaining=prizes.map((p,i)=>i).filter(i=>!won.includes(i));
+if(!remaining.length){document.getElementById("tickets").textContent="Tutte le sorprese sono state conquistate!";show("lottery");return}
+remaining.forEach((p,i)=>{
+let b=document.createElement("button");b.className="ticket";b.innerHTML="🎟️<br>BIGLIETTO<br>"+(i+1)+"<br>✦ SIGILLATO ✦";b.onclick=()=>draw(p);document.getElementById("tickets").appendChild(b);
+});
+show("lottery");
 }
-
-.paper:before,
-.paper:after {
-  color: #985b36;
-  opacity: .7;
+function draw(i){
+if(won.includes(i))return;
+won.push(i);localStorage.setItem("caliaWon",JSON.stringify(won));
+let r=document.getElementById("reveal");r.hidden=false;r.innerHTML="<div>✦ IL TUO PREMIO ✦</div><p>"+prizes[i]+"</p><small>Questo biglietto è stato riscattato ♡</small>";
+document.getElementById("tickets").innerHTML="";
 }
-
-.cover-wrap {
-  width: 100%;
-  max-width: 1180px;
-  margin: auto;
-}
-
-.cover-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 0;
-  outline: 1px solid rgba(126,75,40,.4);
-  outline-offset: 5px;
-  box-shadow: 0 12px 30px rgba(73,43,24,.16);
-}
-
-.cover-caption {
-  background: rgba(244,222,181,.55);
-  border: 1px solid rgba(142,82,45,.45);
-  box-shadow: none;
-  color: #68452e;
-}
-
-h1,
-h2,
-h3,
-.subtitle,
-.ticket-main strong,
-.ticket-side b {
-  font-family: 'Parisienne', 'Cormorant Garamond', serif;
-  font-weight: 400;
-}
-
-h2 {
-  color: #873b2c;
-  font-size: clamp(42px, 7vw, 68px);
-  line-height: 1.05;
-}
-
-.subtitle {
-  color: #795438;
-  font-size: clamp(25px, 4vw, 36px);
-}
-
-.kicker,
-.case-label {
-  font-family: 'IM Fell English', Georgia, serif;
-  color: #795438;
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 2px;
-}
-
-.letter p,
-.puzzle-box,
-.calendar-note {
-  color: #493020;
-}
-
-.roof {
-  background: transparent;
-  color: #873b2c;
-  border: 0;
-  border-bottom: 1px solid rgba(139,74,43,.4);
-  clip-path: none;
-  padding: 15px 10px 20px;
-}
-
-.roof h2 {
-  color: #873b2c;
-  text-shadow: none;
-}
-
-.roof small,
-.roof:before,
-.garland {
-  color: #98613b;
-}
-
-.window {
-  border: 3px double #95613c;
-  background: rgba(248,230,191,.65);
-  box-shadow: 0 3px 8px rgba(75,47,28,.12);
-}
-
-.window .day,
-.window .name {
-  background: rgba(248,232,199,.8);
-}
-
-.door-panel {
-  padding: clamp(18px, 4vw, 34px);
-}
-
-.puzzle-box {
-  background: rgba(249,233,202,.65);
-  border: 1px solid rgba(150,103,61,.6);
-}
-
-.ticket {
-  box-shadow: 0 4px 10px rgba(64,39,29,.12);
-}
-
-.backbar {
-  color: #795438;
-}
-
-.backbar button {
-  background: rgba(247,226,190,.85);
-  border: 1px solid #95613c;
-  color: #493020;
-}
-
-@media(max-width:520px) {
-  .paper {
-    padding: 18px 10px;
-  }
-
-  .cover-img {
-    outline-offset: 3px;
-  }
-}
+render();
+</script>
+</body>
+</html>
